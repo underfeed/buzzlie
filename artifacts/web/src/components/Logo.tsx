@@ -13,26 +13,35 @@ export function BuzzlieLogo({ size = 36, className = "" }: LogoProps) {
       xmlns="http://www.w3.org/2000/svg"
       className={className}
     >
-      {/* Dot — the source of the buzz */}
-      <circle cx="10" cy="18" r="2.5" fill="currentColor" />
+      {/* Head circle */}
+      <circle cx="15" cy="18" r="12" stroke="currentColor" strokeWidth="2.2" fill="none" />
 
-      {/* Inner arc */}
+      {/* Left eye */}
+      <circle cx="11" cy="14.5" r="1.4" fill="currentColor" />
+
+      {/* Right eye */}
+      <circle cx="19" cy="14.5" r="1.4" fill="currentColor" />
+
+      {/* Open mouth — oval */}
+      <ellipse cx="15" cy="22" rx="4" ry="3" fill="currentColor" />
+
+      {/* Sound wave 1 */}
       <path
-        d="M16 11.5 A9 9 0 0 1 16 24.5"
+        d="M29 14 A5.5 5.5 0 0 1 29 22"
         stroke="currentColor"
         strokeWidth="2.2"
         strokeLinecap="round"
         fill="none"
       />
 
-      {/* Outer arc */}
+      {/* Sound wave 2 */}
       <path
-        d="M20 7.5 A13.5 13.5 0 0 1 20 28.5"
+        d="M33 11.5 A9 9 0 0 1 33 24.5"
         stroke="currentColor"
         strokeWidth="2.2"
         strokeLinecap="round"
         fill="none"
-        opacity="0.5"
+        opacity="0.45"
       />
     </svg>
   );
