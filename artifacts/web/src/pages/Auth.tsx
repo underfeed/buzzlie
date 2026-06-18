@@ -3,6 +3,7 @@ import { useLocation } from "wouter";
 import { api } from "@/lib/api";
 import { useAuth } from "@/contexts/AuthContext";
 import { useTheme } from "@/contexts/ThemeContext";
+import { BuzzlieLogo } from "@/components/Logo";
 
 type Tab = "login" | "register";
 
@@ -66,9 +67,12 @@ export default function Auth() {
         )}
       </button>
       <div className="w-full max-w-sm">
-        <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-primary tracking-tight">buzzlie</h1>
-          <p className="text-muted-foreground text-sm mt-1">публичный чат в реальном времени</p>
+        <div className="flex flex-col items-center mb-8 gap-2">
+          <div className="flex items-center gap-3">
+            <BuzzlieLogo size={44} />
+            <h1 className="text-3xl font-bold text-primary tracking-tight">buzzlie</h1>
+          </div>
+          <p className="text-muted-foreground text-sm">публичный чат в реальном времени</p>
         </div>
 
         <div className="bg-card border border-border rounded-xl shadow-sm overflow-hidden">

@@ -3,6 +3,7 @@ import { useLocation } from "wouter";
 import { api, Topic } from "@/lib/api";
 import { useAuth } from "@/contexts/AuthContext";
 import { useTheme } from "@/contexts/ThemeContext";
+import { BuzzlieLogo } from "@/components/Logo";
 
 function timeAgo(dateStr: string): string {
   const diff = Date.now() - new Date(dateStr).getTime();
@@ -79,7 +80,10 @@ export default function Topics() {
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-10 border-b border-border bg-card/80 backdrop-blur-sm">
         <div className="max-w-2xl mx-auto px-4 h-14 flex items-center justify-between">
-          <h1 className="text-xl font-bold text-primary">buzzlie</h1>
+          <div className="flex items-center gap-2">
+            <BuzzlieLogo size={28} />
+            <h1 className="text-xl font-bold text-primary">buzzlie</h1>
+          </div>
           <div className="flex items-center gap-2">
             <button
               onClick={toggle}
