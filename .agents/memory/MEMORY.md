@@ -1,0 +1,1 @@
+- [Buzzlie project setup](buzzlie-setup.md) — custom JWT auth, WS via /ws/:id?token=, no Orval codegen on frontend

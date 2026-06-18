@@ -1,36 +1,54 @@
-# [Project name]
+# Buzzlie
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Публичный чат в реальном времени на русском языке. Пользователи могут создавать темы для обсуждения и общаться через WebSocket.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- `pnpm --filter @workspace/api-server run dev` — запустить API сервер (порт 8080)
+- `pnpm run typecheck` — полная проверка типов
+- `pnpm run build` — typecheck + сборка
+- `pnpm --filter @workspace/db run push` — применить изменения схемы БД
+- Required env: `DATABASE_URL`, `SESSION_SECRET`
 
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- API: Express 5 + bcryptjs + jsonwebtoken
+- Real-time: WebSocket (`ws` library), путь `/ws/:topicId?token=...`
+- DB: PostgreSQL + Drizzle ORM (таблицы: users, topics, messages)
+- Auth: кастомный JWT (без Clerk / Replit Auth)
+- File uploads: multer (avatars → uploads/avatars/, chat → uploads/chat/)
+- Frontend: React + Vite + wouter + Tailwind
+- Validation: Zod
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `lib/db/src/schema/` — схемы: users.ts, topics.ts, messages.ts
+- `artifacts/api-server/src/routes/` — users.ts, settings.ts, topics.ts
+- `artifacts/api-server/src/lib/` — auth.ts (JWT), websocket.ts
+- `artifacts/web/src/pages/` — Auth, Topics, Chat, Settings, Profile
+- `artifacts/web/src/contexts/` — AuthContext, ThemeContext
+- `artifacts/web/src/lib/api.ts` — кастомный fetch-клиент (НЕ использует @workspace/api-client-react)
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Фронтенд НЕ использует Orval codegen / @workspace/api-client-react — своя api.ts
+- WebSocket использует JWT токен из query-параметра (?token=...)
+- Admin пользователь: login "underfeed" автоматически получает is_admin=true при регистрации
+- Смена никнейма раз в 3 часа
+- Создание темы — кулдаун 1 час
+- Статические файлы uploads/ обслуживаются через /api/uploads/
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- Регистрация/вход с логином+паролем (JWT auth)
+- Список публичных тем с количеством сообщений
+- Чат в реальном времени через WebSocket
+- Загрузка изображений в чат
+- Профиль пользователя с аватаром и bio
+- Настройки: смена пароля, никнейма, bio, аватара
+- Функции администратора: мут пользователей, закрепление тем, удаление сообщений
+- Тёмная/светлая тема
 
 ## User preferences
 
@@ -38,7 +56,9 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- После изменения схемы lib/db: запустить `pnpm run typecheck:libs` перед проверкой api-server
+- WS путь /ws должен быть в paths api-server artifact.toml
+- Multer использует `req.userId` (кастомный) в diskStorage — это TS-workaround через `(req as any).userId`
 
 ## Pointers
 
