@@ -81,7 +81,7 @@ export default function Topics() {
       <header className="sticky top-0 z-10 border-b border-border bg-card/80 backdrop-blur-sm">
         <div className="max-w-2xl mx-auto px-4 h-14 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <BuzzlieLogo size={28} />
+            <BuzzlieLogo size={28} className="text-primary" />
             <h1 className="text-xl font-bold text-primary">buzzlie</h1>
           </div>
           <div className="flex items-center gap-2">

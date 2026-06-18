@@ -69,7 +69,7 @@ export default function Auth() {
       <div className="w-full max-w-sm">
         <div className="flex flex-col items-center mb-8 gap-2">
           <div className="flex items-center gap-3">
-            <BuzzlieLogo size={44} />
+            <BuzzlieLogo size={44} className="text-primary" />
             <h1 className="text-3xl font-bold text-primary tracking-tight">buzzlie</h1>
           </div>
           <p className="text-muted-foreground text-sm">публичный чат в реальном времени</p>
